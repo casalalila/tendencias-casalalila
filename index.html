@@ -27,6 +27,7 @@
   --crema-2:#EFE4B3;
   --titulo:'Shippori Antique B1','Times New Roman',serif;
   --texto:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --flecha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233E2723' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --firma:'Pinyon Script','Snell Roundhand',cursive;
 }
 *{box-sizing:border-box}
@@ -51,7 +52,6 @@ h1,h2,h3,.mezcla,.frase{text-wrap:balance}
   font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
   padding-bottom:10px;border-bottom:1px solid var(--marron);
 }
-html.interior .topline{display:none}
 .masthead{text-align:center;padding:16px 0 4px}
 .masthead a{text-decoration:none;display:inline-block}
 .masthead .logo{display:block;margin:0 auto 10px;width:104px;height:auto}
@@ -60,10 +60,9 @@ html.interior .topline{display:none}
   letter-spacing:.14em;font-size:clamp(22px,6.4vw,30px);line-height:1.15;margin:0;padding-left:.14em;
 }
 .masthead .lema{display:none}
-html.interior .masthead{padding:4px 0 2px}
-html.interior .masthead a{display:flex;align-items:center;justify-content:center;gap:12px}
-html.interior .masthead .logo{width:58px;margin:0}
-html.interior .masthead .nombre{font-size:16px;letter-spacing:.12em;text-align:left;padding-left:0}
+html.interior .masthead{padding:14px 0 6px}
+html.interior .masthead .logo{width:80px;margin:0 auto 8px}
+html.interior .masthead .nombre{font-size:clamp(19px,5.4vw,26px)}
 
 /* Menú: una sola fila que se desliza y se queda fijo arriba */
 .nav{
@@ -173,7 +172,7 @@ h1.titular{
 .cfoto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--marron)}
 .cfoto figcaption{padding:6px 18px 0;opacity:.8}
 .caminos{display:grid;grid-template-columns:1fr;gap:0;margin:6px 0 22px}
-.camino{border:1px solid var(--marron)}
+.camino{border:1px solid var(--marron);padding:0 0 22px}
 .camino.a{background:var(--lila)}
 .camino.b{background:var(--marron);color:var(--crema);border-top:0}
 .camino h3{font-family:var(--titulo);font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:18px;margin:0 18px 8px}
@@ -198,6 +197,32 @@ td::before{
 }
 td:first-child::before{display:none}
 .nota{font-size:14px;margin:0 0 14px}
+
+/* Desplegables */
+.desp{border-top:1px solid var(--marron);border-bottom:1px solid var(--marron);margin:26px 0}
+.desp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;min-height:52px;font-family:var(--titulo);text-transform:uppercase;letter-spacing:.1em;font-size:15px;line-height:1.35}
+.desp>summary::-webkit-details-marker{display:none}
+.desp>summary::after{content:"";flex:none;width:32px;height:32px;border:1px solid var(--marron);border-radius:50%;background:var(--flecha) center/16px no-repeat var(--lila);transition:transform .2s}
+.desp[open]>summary::after{transform:rotate(180deg)}
+.desp>summary:focus-visible{outline:2px solid var(--marron);outline-offset:2px}
+.desp-c{padding:6px 0 18px}
+.desp-c>:first-child{margin-top:0}
+.desp-c>.aviso:last-child,.desp-c>.nota:last-child{margin-bottom:0}
+
+/* Plegables en el móvil: tendencias y filas de tablas */
+@media (max-width:620px){
+  .tend .cabeza{cursor:pointer;position:relative;padding-right:46px;-webkit-tap-highlight-color:transparent}
+  .tend .cabeza::after{content:"";position:absolute;right:0;top:2px;width:32px;height:32px;border:1px solid var(--marron);border-radius:50%;background:var(--flecha) center/16px no-repeat var(--lila);transition:transform .2s}
+  .tend.abierta .cabeza::after{transform:rotate(180deg)}
+  .tend:not(.abierta){padding-top:18px;padding-bottom:18px}
+  .tend:not(.abierta) .cabeza{margin-bottom:0;padding-bottom:0;border-bottom:0}
+  .tend:not(.abierta) figure.foto,.tend:not(.abierta) .tcuerpo{display:none}
+  .plegable td:first-child{cursor:pointer;position:relative;padding-right:56px;-webkit-tap-highlight-color:transparent}
+  .plegable td:first-child::after{content:"";position:absolute;right:14px;top:50%;margin-top:-16px;width:32px;height:32px;border:1px solid var(--marron);border-radius:50%;background:var(--flecha) center/16px no-repeat var(--crema);transition:transform .2s}
+  .plegable tr.abierta td:first-child::after{transform:rotate(180deg)}
+  .solo-nombre tr:not(.abierta) td:not(:first-child){display:none}
+  .nombre-rumbo tr:not(.abierta) td:nth-child(2){display:none}
+}
 
 /* Tendencias: número y título, foto y texto (en el móvil, la foto va antes) */
 .tendencias{display:block}
@@ -370,18 +395,17 @@ td:first-child::before{display:none}
 /* ===== Tablet (821 px en adelante) ===== */
 @media (min-width:821px){
   .hero img{aspect-ratio:21/9}
+  .desp>summary{font-size:17px;padding:18px 0}
   .wrap{padding:28px 18px 60px}
   .sheet{padding:30px 44px 44px}
   .topline{font-size:11px;letter-spacing:.18em;gap:16px}
-  html.interior .topline{display:flex}
   .masthead{padding:22px 0 12px}
   .masthead .logo{width:170px;margin:0 auto 14px;transition:width .2s}
   .masthead .nombre{letter-spacing:.16em;font-size:clamp(26px,5.2vw,64px);padding-left:.16em}
   .masthead .lema{display:block;margin:12px 0 0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-  html.interior .masthead{padding:14px 0 8px}
-  html.interior .masthead a{display:inline-block}
-  html.interior .masthead .logo{width:96px;margin:0 auto 8px}
-  html.interior .masthead .nombre{font-size:clamp(20px,3.4vw,38px);letter-spacing:.16em;text-align:center;padding-left:.16em}
+  html.interior .masthead{padding:18px 0 10px}
+  html.interior .masthead .logo{width:120px;margin:0 auto 10px}
+  html.interior .masthead .nombre{font-size:clamp(22px,4.2vw,48px);letter-spacing:.16em;padding-left:.16em}
   html.interior .masthead .lema{display:none}
   /* menú a la antigua: centrado, sin barra fija */
   .nav{
@@ -459,6 +483,8 @@ td:first-child::before{display:none}
   body{background:#fff}.wrap{padding:0}.sheet{box-shadow:none}.nav,.pager{display:none}
   .vista{display:block!important;margin-bottom:30px}
   thead{position:static}
+  .tend figure.foto,.tend .tcuerpo{display:block!important}
+  .plegable td{display:block!important}
 }
 ::selection{background:var(--lila)}
 </style>
@@ -580,7 +606,9 @@ td:first-child::before{display:none}
       </table>
     </div>
 
-    <h2 class="subtitulo">Quién se casa y qué busca</h2>
+    <details class="desp">
+      <summary>Quién se casa y qué busca</summary>
+      <div class="desp-c">
     <p class="entradilla">Tres datos de Bodas.net sobre las parejas actuales. Vienen de sus encuestas a parejas, no de búsquedas.</p>
     <div class="tres">
       <div class="par"><p class="cifra">73%</p><h3>Millennials</h3><p>De las parejas que se casaron en 2025 eran millennials (nacidos entre 1981 y 1996). El 17% eran de la Generación Z.</p></div>
@@ -588,6 +616,8 @@ td:first-child::before{display:none}
       <div class="par"><p class="cifra">64%</p><h3>Tradición con sentido</h3><p>De las parejas de la Generación Z prefiere mantener los rituales que tienen significado. El 36% busca romper con lo establecido.</p></div>
     </div>
     <p class="nota">Fuente: Bodas.net, guía Gen Z vs. Millennials, con datos de su Informe del sector nupcial 2026.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ===================== PASADO ===================== -->
@@ -599,7 +629,7 @@ td:first-child::before{display:none}
     </div>
     <p class="nota">La columna "Rumbo a 2027" es mi lectura cruzada de las fuentes, no un dato de ningún informe.</p>
     <div class="tabla-wrap">
-      <table>
+      <table class="plegable nombre-rumbo">
         <thead><tr><th>Tendencia de 2026</th><th>Qué fue</th><th>Rumbo a 2027</th></tr></thead>
         <tbody>
           <tr><td data-label="Tendencia de 2026">Personalización</td><td data-label="Qué fue">Recuerdos ligados a la relación en lugar de tradiciones genéricas</td><td data-label="Rumbo a 2027">Se queda y sube</td></tr>
@@ -625,7 +655,7 @@ td:first-child::before{display:none}
     </div>
 
     <div class="tendencias">
-      <article class="tend con-foto">
+      <article class="tend con-foto abierta">
         <div class="cabeza">
           <p class="num">1</p>
           <h3>Papelería que se toca, se abre y se siente</h3>
@@ -807,7 +837,9 @@ td:first-child::before{display:none}
     </div>
     <p class="aviso"><b>Regla</b>Dos familias y, como mucho, una letra a mano. Y comprobad siempre la licencia (uso en impreso y en web) antes de enviar nada a imprenta.</p>
 
-    <h2 class="subtitulo">Fuera de las bodas: lo que empuja el diseño gráfico</h2>
+    <details class="desp">
+      <summary>Fuera de las bodas: lo que empuja el diseño gráfico</summary>
+      <div class="desp-c">
     <p class="entradilla">Seis movimientos de 2027 que acaban en papelería.</p>
     <div class="tres">
       <div class="par"><h3>Letra pequeña</h3><p>Rayas finas, etiquetas, números y anotaciones que se descubren al final. Perfectos para tarjetas prácticas.</p></div>
@@ -817,6 +849,8 @@ td:first-child::before{display:none}
       <div class="par"><h3>Herencia moderna</h3><p>Emblemas y etiquetas de siempre, reinterpretados con color actual.</p></div>
       <div class="par"><h3>Estilo revista y aire casero</h3><p>Columnas como en una revista, fotocopias y texto descentrado.</p></div>
     </div>
+      </div>
+    </details>
       </section>
 
   <!-- ===================== COLOR ===================== -->
@@ -883,6 +917,9 @@ td:first-child::before{display:none}
     </div>
     <p class="nota-ia">Imágenes creadas con IA.</p>
 
+    <details class="desp">
+      <summary>Regla 60/30/10 y color Pantone 2027</summary>
+      <div class="desp-c">
     <div class="caja sin-linea">
       <h4>Regla 60/30/10</h4>
       <div class="sesenta" aria-hidden="true">
@@ -893,6 +930,8 @@ td:first-child::before{display:none}
       <p>60% neutros claros (marfil, mantequilla), 30% neutros secundarios (oliva, burdeos) y 10% color vivo en detalles.</p>
     </div>
     <p class="aviso"><b>Pantone 2027</b>Pantone es la casa que elige un color cada año. El de 2026 fue Cloud Dancer, un blanco suave. El de 2027, anunciado el 1 de diciembre, es Aqua Splash (14-4812), un azul verdoso de agua que Pantone describe como refrescante. Es posterior a los informes de boda que he reunido, así que todavía no aparece en ellos.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ===================== PIEZAS ===================== -->
@@ -903,7 +942,7 @@ td:first-child::before{display:none}
       <p>Qué se lleva en 2027 en cada pieza y qué hacer para que no caduque.</p>
     </div>
     <div class="tabla-wrap">
-      <table>
+      <table class="plegable solo-nombre">
         <thead><tr><th>Pieza</th><th>Qué se lleva en 2027</th><th>Para que no caduque</th></tr></thead>
         <tbody>
           <tr><td data-label="Pieza">Save the date</td><td data-label="Qué se lleva en 2027">Bordes ondulados, cortes con forma y lazos con sentido; dibujo vuestro</td><td data-label="Para que no caduque">Que anticipe el sistema: un color y un elemento</td></tr>
@@ -954,23 +993,19 @@ td:first-child::before{display:none}
     <p class="aviso"><b>Regla de 1 + 2</b>Elegid una tendencia protagonista y dos de apoyo: así la boda tiene un hilo claro.</p>
     <p>Un ejemplo con una tendencia cualquiera, el mediterráneo de club: si vuestro primer verano fue en una terraza con toldo a rayas, cuenta algo y se repite en carta, mantelería y rótulos. Si solo os gustan los limones en las fotos, es un detalle (una servilleta, una etiqueta), no un concepto.</p>
 
-    <h2 class="subtitulo">Por qué importa que todo tenga sentido</h2>
+    <details class="desp">
+      <summary>Por qué importa que todo tenga sentido</summary>
+      <div class="desp-c">
     <p class="entradilla">Este filtro es lo que hacemos juntos en Casa Lalila, fase a fase. Cada pregunta tiene su momento en el proceso.</p>
     <div class="tres">
       <div class="par"><p class="q">Pregunta 1 · ¿Cuenta algo de vosotros?</p><h3>Descubrimiento y brief</h3><p>En la sesión de descubrimiento sale la materia prima: vuestra historia, los lugares, los objetos y las frases que os pertenecen. Sin eso, no hay historia que una tendencia pueda contar.</p></div>
       <div class="par"><p class="q">Pregunta 2 · ¿Se entenderá dentro de diez años?</p><h3>Concepto y narrativa</h3><p>El concepto y la narrativa dan una idea que no depende del año. Las modas caducan; una historia bien contada sigue teniendo sentido cuando abrís la caja de recuerdos.</p></div>
       <div class="par"><p class="q">Pregunta 3 · ¿Se puede repetir?</p><h3>Dirección de arte e identidad visual</h3><p>La identidad convierte la idea en un sistema (color, forma y voz) que se repite en cada pieza. Así la boda se reconoce sin ver los nombres.</p></div>
     </div>
+      </div>
+    </details>
     <p>Una boda tiene muchas piezas: save the date, invitación, minuta, seating plan, carteles, web... Si cada una sigue una tendencia distinta, se ven muchas bodas en una. Con un concepto detrás, las tendencias de este diario se convierten en herramientas al servicio de vuestra historia, y no al revés.</p>
     <p>Si queréis pasar este filtro con vuestra historia, en la llamada gratuita de 30 minutos lo vemos juntos.</p>
-  </section>
-
-  <!-- ===================== CASA LALILA ===================== -->
-
-
-  </main>
-
-  <!-- ===================== CASA LALILA (pie fijo) ===================== -->
   <div class="casa casa-pie">
       <h2>Cómo trabajamos juntos en Casa Lalila</h2>
       <div class="cols">
@@ -1002,6 +1037,11 @@ td:first-child::before{display:none}
       <p><b>Límites:</b> son previsiones; los porcentajes miden búsquedas, no bodas; hay datos de tres países; y a diciembre de 2026 falta el Pinterest Predicts 2027.</p>
     </div>
     </div>
+  </section>
+
+
+
+  </main>
 
   <footer class="pie">
     <p class="frase">Bienvenidos, estáis en vuestra casa.</p>
@@ -1031,6 +1071,32 @@ td:first-child::before{display:none}
     if(i<orden.length-1){var b=document.createElement('a');b.href='#'+orden[i+1];b.className='sig';b.textContent=enlaces[i+1].textContent+' →';p.appendChild(b);}
     v.appendChild(p);
   });
+
+  // plegables en el móvil (tendencias y filas de tablas)
+  var movil=window.matchMedia('(max-width:620px)');
+  var pleg=[].slice.call(document.querySelectorAll('.tend .cabeza, .plegable tbody td:first-child'));
+  function contenedor(h){return h.closest('.tend')||h.closest('tr');}
+  function ajustar(){
+    pleg.forEach(function(h){
+      if(movil.matches){
+        h.setAttribute('role','button'); h.setAttribute('tabindex','0');
+        h.setAttribute('aria-expanded',contenedor(h).classList.contains('abierta')?'true':'false');
+      }else{
+        h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded');
+      }
+    });
+  }
+  function alternar(h){
+    if(!movil.matches) return;
+    var c=contenedor(h); c.classList.toggle('abierta');
+    h.setAttribute('aria-expanded',c.classList.contains('abierta')?'true':'false');
+  }
+  pleg.forEach(function(h){
+    h.addEventListener('click',function(){alternar(h)});
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();alternar(h);}});
+  });
+  if(movil.addEventListener) movil.addEventListener('change',ajustar); else if(movil.addListener) movil.addListener(ajustar);
+  ajustar();
 
   function mostrar(){
     var id=(location.hash||'').replace('#','');
